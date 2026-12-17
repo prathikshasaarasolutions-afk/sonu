@@ -1,0 +1,501 @@
+{
+  "aiConfig": {
+    "engineMode": "built-in",
+    "ollamaUrl": "http://localhost:11434",
+    "ollamaModel": "llama3.2:3b",
+    "llamaCppUrl": "http://localhost:8080",
+    "llamaCppModel": "qwen2.5-3b-instruct-q4_k_m.gguf",
+    "temperature": 0.2,
+    "groundWithKnowledge": true,
+    "groundWithAccounting": true,
+    "preferredLanguage": "en-IN"
+  },
+  "documents": [
+    {
+      "id": "doc-gst-policy",
+      "title": "Indian SME GST & Invoicing Compliance Guide (2026)",
+      "fileName": "sme_gst_compliance_2026.pdf",
+      "fileType": "pdf",
+      "sizeBytes": 184320,
+      "pageCount": 3,
+      "ocrUsed": false,
+      "uploadedAt": "2026-12-01T09:30:00.000Z",
+      "summary": "Standard GST invoicing checklist covering HSN/SAC codes, CGST/SGST intra-state splits, IGST inter-state billing, and monthly GSTR-1 / GSTR-3B reconciliation.",
+      "chunks": [
+        {
+          "id": "c-gst-1",
+          "pageNumber": 1,
+          "text": "Every B2B tax invoice must contain supplier GSTIN, sequential invoice number, HSN or SAC code, taxable value, and separate CGST and SGST rates for intra-state supplies or IGST for inter-state supplies."
+        },
+        {
+          "id": "c-gst-2",
+          "pageNumber": 2,
+          "text": "Input Tax Credit (ITC) can only be claimed when the vendor invoice appears in GSTR-2B and goods or services are received for business purposes. Common standard GST slabs are 5%, 12%, 18%, and 28%."
+        },
+        {
+          "id": "c-gst-3",
+          "pageNumber": 3,
+          "text": "Reconcile Sales Register and Purchase Register against TallyPrime or SAARA AI local ledgers before the 11th (GSTR-1) and 20th (GSTR-3B) of every month to avoid late fees and interest."
+        }
+      ]
+    },
+    {
+      "id": "doc-tally-xml",
+      "title": "TallyPrime & Tally.ERP 9 Free XML HTTP Gateway Manual",
+      "fileName": "tally_xml_gateway_setup.md",
+      "fileType": "md",
+      "sizeBytes": 42100,
+      "pageCount": 2,
+      "ocrUsed": false,
+      "uploadedAt": "2026-12-05T11:15:00.000Z",
+      "summary": "Step-by-step instructions to enable Tally XML HTTP server on localhost port 9000 without any paid third-party connector subscription.",
+      "chunks": [
+        {
+          "id": "c-tally-1",
+          "pageNumber": 1,
+          "text": "In TallyPrime, press F1 (Help) -> Settings -> Connectivity -> Client/Server configuration. Set TallyPrime acts as Both or Server, and Enable ODBC/XML Server on Port 9000."
+        },
+        {
+          "id": "c-tally-2",
+          "pageNumber": 2,
+          "text": "SAARA AI communicates directly with http://localhost:9000 using standard Tally XML ENVELOPE requests (Import Data and Export Collection) at zero additional connector cost."
+        }
+      ]
+    },
+    {
+      "id": "doc-saara-charter",
+      "title": "SAARA AI Zero-Cost Architecture & Local Model Guide",
+      "fileName": "saara_zero_cost_architecture.txt",
+      "fileType": "txt",
+      "sizeBytes": 18940,
+      "pageCount": 2,
+      "ocrUsed": false,
+      "uploadedAt": "2026-12-10T14:00:00.000Z",
+      "summary": "Documents SAARA AI open-weight model recommendations (Llama 3.2, Qwen 2.5, Mistral, Gemma 2), offline voice packs (English, Hindi, Kannada), and transparent cost rules.",
+      "chunks": [
+        {
+          "id": "c-saara-1",
+          "pageNumber": 1,
+          "text": "SAARA AI runs 100% free with Ollama (port 11434) or llama.cpp server (port 8080) using Apache/MIT/open-weight models. No paid cloud API key or subscription is ever required."
+        },
+        {
+          "id": "c-saara-2",
+          "pageNumber": 2,
+          "text": "Offline multilingual voice supports English (en-IN), Hindi (hi-IN), and Kannada (kn-IN) using browser-local speech engines or free local Vosk, Whisper.cpp, and Piper TTS runtimes. Support contact: 872203366/55/77."
+        }
+      ]
+    }
+  ],
+  "ledgers": [
+    {
+      "id": "led-cash",
+      "name": "Cash in Hand",
+      "group": "Assets",
+      "openingBalance": 85000
+    },
+    {
+      "id": "led-bank",
+      "name": "HDFC Current Account",
+      "group": "Assets",
+      "openingBalance": 340000
+    },
+    {
+      "id": "led-debtors",
+      "name": "Kaveri Retail Distributors",
+      "group": "Assets",
+      "openingBalance": 62000
+    },
+    {
+      "id": "led-creditors",
+      "name": "Nandi Wholesale Suppliers",
+      "group": "Liabilities",
+      "openingBalance": -48000
+    },
+    {
+      "id": "led-capital",
+      "name": "Owner Capital Account",
+      "group": "Capital",
+      "openingBalance": -439000
+    },
+    {
+      "id": "led-sales",
+      "name": "Sales - GST 18%",
+      "group": "Income",
+      "openingBalance": 0,
+      "gstApplicable": true,
+      "gstRate": 18
+    },
+    {
+      "id": "led-services",
+      "name": "Consulting & Support Income",
+      "group": "Income",
+      "openingBalance": 0,
+      "gstApplicable": true,
+      "gstRate": 18
+    },
+    {
+      "id": "led-purchases",
+      "name": "Stock Purchases - GST 18%",
+      "group": "Expenses",
+      "openingBalance": 0,
+      "gstApplicable": true,
+      "gstRate": 18
+    },
+    {
+      "id": "led-rent",
+      "name": "Office Rent",
+      "group": "Expenses",
+      "openingBalance": 0
+    },
+    {
+      "id": "led-salary",
+      "name": "Staff Salaries",
+      "group": "Expenses",
+      "openingBalance": 0
+    },
+    {
+      "id": "led-utilities",
+      "name": "Internet & Electricity",
+      "group": "Expenses",
+      "openingBalance": 0
+    },
+    {
+      "id": "led-cgst-out",
+      "name": "Output CGST (9%)",
+      "group": "Duties & Taxes",
+      "openingBalance": 0
+    },
+    {
+      "id": "led-sgst-out",
+      "name": "Output SGST (9%)",
+      "group": "Duties & Taxes",
+      "openingBalance": 0
+    },
+    {
+      "id": "led-gst-in",
+      "name": "Input GST Credit (18%)",
+      "group": "Duties & Taxes",
+      "openingBalance": 0
+    }
+  ],
+  "vouchers": [
+    {
+      "id": "vch-101",
+      "voucherNumber": "SLS-2026-001",
+      "date": "2026-12-02",
+      "type": "Sales",
+      "partyName": "Kaveri Retail Distributors",
+      "narration": "B2B software & hardware bundle supply (Invoice #001)",
+      "gstAmount": 21600,
+      "totalAmount": 141600,
+      "source": "Tally XML Import",
+      "entries": [
+        {
+          "ledgerId": "led-debtors",
+          "ledgerName": "Kaveri Retail Distributors",
+          "debit": 141600,
+          "credit": 0
+        },
+        {
+          "ledgerId": "led-sales",
+          "ledgerName": "Sales - GST 18%",
+          "debit": 0,
+          "credit": 120000
+        },
+        {
+          "ledgerId": "led-cgst-out",
+          "ledgerName": "Output CGST (9%)",
+          "debit": 0,
+          "credit": 10800
+        },
+        {
+          "ledgerId": "led-sgst-out",
+          "ledgerName": "Output SGST (9%)",
+          "debit": 0,
+          "credit": 10800
+        }
+      ]
+    },
+    {
+      "id": "vch-102",
+      "voucherNumber": "PUR-2026-001",
+      "date": "2026-12-04",
+      "type": "Purchase",
+      "partyName": "Nandi Wholesale Suppliers",
+      "narration": "Inventory procurement with 18% GST input tax credit",
+      "gstAmount": 9000,
+      "totalAmount": 59000,
+      "source": "SAARA Local",
+      "entries": [
+        {
+          "ledgerId": "led-purchases",
+          "ledgerName": "Stock Purchases - GST 18%",
+          "debit": 50000,
+          "credit": 0
+        },
+        {
+          "ledgerId": "led-gst-in",
+          "ledgerName": "Input GST Credit (18%)",
+          "debit": 9000,
+          "credit": 0
+        },
+        {
+          "ledgerId": "led-creditors",
+          "ledgerName": "Nandi Wholesale Suppliers",
+          "debit": 0,
+          "credit": 59000
+        }
+      ]
+    },
+    {
+      "id": "vch-103",
+      "voucherNumber": "RCT-2026-001",
+      "date": "2026-12-07",
+      "type": "Receipt",
+      "partyName": "Kaveri Retail Distributors",
+      "narration": "NEFT payment received against Invoice #001",
+      "gstAmount": 0,
+      "totalAmount": 100000,
+      "source": "SAARA Local",
+      "entries": [
+        {
+          "ledgerId": "led-bank",
+          "ledgerName": "HDFC Current Account",
+          "debit": 100000,
+          "credit": 0
+        },
+        {
+          "ledgerId": "led-debtors",
+          "ledgerName": "Kaveri Retail Distributors",
+          "debit": 0,
+          "credit": 100000
+        }
+      ]
+    },
+    {
+      "id": "vch-104",
+      "voucherNumber": "PMT-2026-001",
+      "date": "2026-12-10",
+      "type": "Payment",
+      "partyName": "Sri Lakshmi Properties",
+      "narration": "December office rent paid via bank transfer",
+      "gstAmount": 0,
+      "totalAmount": 22000,
+      "source": "Voice Entry",
+      "entries": [
+        {
+          "ledgerId": "led-rent",
+          "ledgerName": "Office Rent",
+          "debit": 22000,
+          "credit": 0
+        },
+        {
+          "ledgerId": "led-bank",
+          "ledgerName": "HDFC Current Account",
+          "debit": 0,
+          "credit": 22000
+        }
+      ]
+    },
+    {
+      "id": "vch-105",
+      "voucherNumber": "SLS-2026-002",
+      "date": "2026-12-12",
+      "type": "Sales",
+      "partyName": "Malnad Agro Enterprises",
+      "narration": "Annual local ERP & accounting setup consulting",
+      "gstAmount": 10800,
+      "totalAmount": 70800,
+      "source": "SAARA Local",
+      "entries": [
+        {
+          "ledgerId": "led-bank",
+          "ledgerName": "HDFC Current Account",
+          "debit": 70800,
+          "credit": 0
+        },
+        {
+          "ledgerId": "led-services",
+          "ledgerName": "Consulting & Support Income",
+          "debit": 0,
+          "credit": 60000
+        },
+        {
+          "ledgerId": "led-cgst-out",
+          "ledgerName": "Output CGST (9%)",
+          "debit": 0,
+          "credit": 5400
+        },
+        {
+          "ledgerId": "led-sgst-out",
+          "ledgerName": "Output SGST (9%)",
+          "debit": 0,
+          "credit": 5400
+        }
+      ]
+    },
+    {
+      "id": "vch-106",
+      "voucherNumber": "PMT-2026-002",
+      "date": "2026-12-15",
+      "type": "Payment",
+      "partyName": "Payroll Batch",
+      "narration": "Monthly staff salary disbursement",
+      "gstAmount": 0,
+      "totalAmount": 42000,
+      "source": "SAARA Local",
+      "entries": [
+        {
+          "ledgerId": "led-salary",
+          "ledgerName": "Staff Salaries",
+          "debit": 42000,
+          "credit": 0
+        },
+        {
+          "ledgerId": "led-bank",
+          "ledgerName": "HDFC Current Account",
+          "debit": 0,
+          "credit": 42000
+        }
+      ]
+    }
+  ],
+  "connectors": [
+    {
+      "id": "conn-tally-xml",
+      "name": "TallyPrime / Tally.ERP 9 XML Gateway",
+      "category": "Accounting",
+      "protocol": "HTTP XML (Port 9000)",
+      "endpoint": "http://localhost:9000",
+      "license": "Free SAARA Connector (Requires user Tally license)",
+      "monthlyCostInr": 0,
+      "enabled": true,
+      "lastTestedAt": null,
+      "lastStatus": "Ready",
+      "lastMessage": "Configured for standard local Tally XML ENVELOPE sync.",
+      "description": "Imports & exports Vouchers and Ledgers directly via Tally documented XML HTTP interface with zero connector fees."
+    },
+    {
+      "id": "conn-ollama",
+      "name": "Ollama Local LLM Server",
+      "category": "API",
+      "protocol": "REST JSON (Port 11434)",
+      "endpoint": "http://localhost:11434",
+      "license": "MIT Open Source",
+      "monthlyCostInr": 0,
+      "enabled": true,
+      "lastTestedAt": null,
+      "lastStatus": "Ready",
+      "lastMessage": "Supports Llama 3.2, Qwen 2.5, Mistral, Gemma 2 locally.",
+      "description": "Connects to local Ollama runtime for private, zero-cost open-weight AI inference."
+    },
+    {
+      "id": "conn-llamacpp",
+      "name": "llama.cpp OpenAI-Compatible Server",
+      "category": "API",
+      "protocol": "HTTP JSON (Port 8080)",
+      "endpoint": "http://localhost:8080",
+      "license": "MIT Open Source",
+      "monthlyCostInr": 0,
+      "enabled": true,
+      "lastTestedAt": null,
+      "lastStatus": "Ready",
+      "lastMessage": "Lightweight GGUF CPU/GPU inference endpoint.",
+      "description": "Runs quantized GGUF open models directly on business laptops without cloud GPUs."
+    },
+    {
+      "id": "conn-csv-folder",
+      "name": "Local CSV & Document Folder Sync",
+      "category": "Files",
+      "protocol": "Local Filesystem / Browser Upload",
+      "endpoint": "./data",
+      "license": "Built-in Open Standard",
+      "monthlyCostInr": 0,
+      "enabled": true,
+      "lastTestedAt": null,
+      "lastStatus": "Connected",
+      "lastMessage": "Local ./data store verified and writable.",
+      "description": "Reads and exports RFC 4180 CSV spreadsheets, Tally XML, and PDFs locally."
+    },
+    {
+      "id": "conn-rest-webhook",
+      "name": "Open REST / ERPNext / Odoo Webhook",
+      "category": "API",
+      "protocol": "HTTP/HTTPS JSON",
+      "endpoint": "http://localhost:8000/api/method/ping",
+      "license": "Open Standard (Zero Marketplace Fee)",
+      "monthlyCostInr": 0,
+      "enabled": false,
+      "lastTestedAt": null,
+      "lastStatus": "Untested",
+      "lastMessage": "Enable and configure your local ERP or webhook URL to test.",
+      "description": "Reusable HTTP connector for open-source ERPs (ERPNext, Odoo Community, custom local webhooks)."
+    },
+    {
+      "id": "conn-smtp",
+      "name": "Open SMTP Invoice Mailer",
+      "category": "Messaging",
+      "protocol": "SMTP / STARTTLS (Port 587)",
+      "endpoint": "smtp://localhost:1025",
+      "license": "Open Standard (No Paid SaaS Relay)",
+      "monthlyCostInr": 0,
+      "enabled": false,
+      "lastTestedAt": null,
+      "lastStatus": "Untested",
+      "lastMessage": "Supports Mailpit local testing or your existing ISP/domain SMTP.",
+      "description": "Dispatches local accounting summaries or payment reminders via standard SMTP."
+    }
+  ],
+  "onlineServices": [
+    {
+      "id": "svc-osm-nominatim",
+      "name": "OpenStreetMap Nominatim Address Lookup",
+      "providerType": "Open Source / Free",
+      "freeAlternative": "Built-in local pincode / city lookup",
+      "enabled": false,
+      "requiresPayment": false,
+      "estimatedMonthlyInr": 0,
+      "description": "Free community geocoding for customer delivery addresses (opt-in only)."
+    },
+    {
+      "id": "svc-rbi-fx",
+      "name": "ECB / Open Exchange Daily Rates (Frankfurter)",
+      "providerType": "Open Source / Free",
+      "freeAlternative": "Manual FX rate entry in vouchers",
+      "enabled": false,
+      "requiresPayment": false,
+      "estimatedMonthlyInr": 0,
+      "description": "Free open-source currency conversion API without API keys."
+    },
+    {
+      "id": "svc-cloud-llm-blocked",
+      "name": "Third-Party Paid Cloud AI API (Optional External)",
+      "providerType": "Optional Paid Third-Party",
+      "freeAlternative": "Ollama / llama.cpp / SAARA Built-in Local AI (₹0.00)",
+      "enabled": false,
+      "requiresPayment": true,
+      "estimatedMonthlyInr": 1500,
+      "description": "Disabled by default. SAARA AI never activates paid cloud AI services automatically."
+    },
+    {
+      "id": "svc-paid-voice-blocked",
+      "name": "Commercial Cloud Voice Transcription API",
+      "providerType": "Optional Paid Third-Party",
+      "freeAlternative": "Free Offline Web Speech / Vosk / Whisper.cpp (EN/HI/KN)",
+      "enabled": false,
+      "requiresPayment": true,
+      "estimatedMonthlyInr": 900,
+      "description": "Disabled by default. Use free local English, Hindi, and Kannada speech engines instead."
+    }
+  ],
+  "usage": {
+    "localAiQueries": 0,
+    "localTokensProcessed": 0,
+    "pdfPagesIndexed": 7,
+    "voiceMinutesProcessed": 0,
+    "accountingReportsGenerated": 2,
+    "tallyXmlSyncCount": 1,
+    "localCostInr": 0,
+    "onlineCostInr": 0
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "SAARA AI",
+  "description": "SAARA AI — Your Intelligent Business Partner. 100% free local-first universal AI business assistant with Ollama/llama.cpp support, offline multilingual voice (English, Hindi, Kannada), local PDF knowledge base, accounting reports, Tally XML integration, and transparent cost management.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
